@@ -1,24 +1,37 @@
 public class TicTacToe {
 
+    // Sample board
+    static char[][] board = {
+        {'-', '-', '-'},
+        {'-', '-', '-'},
+        {'-', '-', '-'}
+    };
+
     public static void main(String[] args) {
 
-        int slot = 7; // Example input
-
-        System.out.println("Row: " + getRowFromSlot(slot));
-        System.out.println("Column: " + getColFromSlot(slot));
+        // Example test
+        System.out.println(isValidMove(1, 1)); // true (inside + empty)
     }
 
     /**
-     * Converts slot number into row index (0–2)
+     * Checks if the given row and column are within bounds
+     * and if the selected cell is empty.
+     * 
+     * Input: row, col
+     * Output: true if valid move, false otherwise
      */
-    static int getRowFromSlot(int slot) {
-        return (slot - 1) / 3;   // integer division
-    }
+    static boolean isValidMove(int row, int col) {
 
-    /**
-     * Converts slot number into column index (0–2)
-     */
-    static int getColFromSlot(int slot) {
-        return (slot - 1) % 3;   // modulo operation
+        // Check boundaries (0–2)
+        if (row < 0 || row > 2 || col < 0 || col > 2) {
+            return false;
+        }
+
+        // Check if cell is empty
+        if (board[row][col] != '-') {
+            return false;
+        }
+
+        return true;
     }
 }
