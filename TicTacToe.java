@@ -1,33 +1,31 @@
 public class TicTacToe {
 
-    public static char[][] initializeBoard() {
-        char[][] board = new char[3][3];
-
-        for (int row = 0; row < 3; row++) {
-            for (int col = 0; col < 3; col++) {
-                board[row][col] = '-';
-            }
-        }
-        return board;
-    }
-
-    public static void printBoard(char[][] board) {
-        System.out.println("-------------");
-        for (int row = 0; row < 3; row++) {
-            System.out.print("| ");
-            for (int col = 0; col < 3; col++) {
-                System.out.print(board[row][col] + " | ");
-            }
-            System.out.println();
-            System.out.println("-------------");
-        }
-    }
+    // 2D array to represent the board
+    static char[][] board = new char[3][3];
 
     public static void main(String[] args) {
-        char[][] board = initializeBoard();
+        initializeBoard();   // Step 1: Initialize
+        printBoard();        // Step 2: Display
+    }
 
-        System.out.println("Welcome to Tic-Tac-Toe!");
-        System.out.println();
-        printBoard(board);
+    // Initialize all cells with '-'
+    static void initializeBoard() {
+        for (int i = 0; i < 3; i++) {          // rows
+            for (int j = 0; j < 3; j++) {      // columns
+                board[i][j] = '-';
+            }
+        }
+    }
+
+    // Print the board in a readable format
+    static void printBoard() {
+        System.out.println("Tic-Tac-Toe Board:");
+        
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                System.out.print(board[i][j] + " ");
+            }
+            System.out.println(); // move to next row
+        }
     }
 }
