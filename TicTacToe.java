@@ -1,25 +1,24 @@
-import java.util.Scanner;
-
 public class TicTacToe {
 
     public static void main(String[] args) {
 
-        int slot = getUserSlot();   // Read user input
-        System.out.println("Slot entered: " + slot);  // Verify output
+        int slot = 7; // Example input
+
+        System.out.println("Row: " + getRowFromSlot(slot));
+        System.out.println("Column: " + getColFromSlot(slot));
     }
 
     /**
-     * Reads an integer slot value from the user.
-     * Input: Scanner object
-     * Output: Slot number (1–9)
-     * Note: No validation for now (as per UC3)
+     * Converts slot number into row index (0–2)
      */
-    static int getUserSlot() {
-        Scanner scanner = new Scanner(System.in);
+    static int getRowFromSlot(int slot) {
+        return (slot - 1) / 3;   // integer division
+    }
 
-        System.out.print("Enter a slot number (1-9): ");
-        int slot = scanner.nextInt();
-
-        return slot;
+    /**
+     * Converts slot number into column index (0–2)
+     */
+    static int getColFromSlot(int slot) {
+        return (slot - 1) % 3;   // modulo operation
     }
 }
