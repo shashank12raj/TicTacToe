@@ -1,37 +1,34 @@
 public class TicTacToe {
 
-    // Sample board
-    static char[][] board = {
-        {'-', '-', '-'},
-        {'-', '-', '-'},
-        {'-', '-', '-'}
-    };
+    // 3x3 board
+    static char[][] board = new char[3][3];
 
     public static void main(String[] args) {
 
-        // Example test
-        System.out.println(isValidMove(1, 1)); // true (inside + empty)
+        // Initialize board with '-'
+        initializeBoard();
+
+        // Place a sample move
+        placeMove(0, 0, 'X');
+
+        // Verify update
+        System.out.println(board[0][0]); // should print X
+    }
+
+    // Initialize board (reuse from earlier UC)
+    static void initializeBoard() {
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                board[i][j] = '-';
+            }
+        }
     }
 
     /**
-     * Checks if the given row and column are within bounds
-     * and if the selected cell is empty.
-     * 
-     * Input: row, col
-     * Output: true if valid move, false otherwise
+     * Places the given symbol at specified row and column.
+     * Assumes the move is already validated.
      */
-    static boolean isValidMove(int row, int col) {
-
-        // Check boundaries (0–2)
-        if (row < 0 || row > 2 || col < 0 || col > 2) {
-            return false;
-        }
-
-        // Check if cell is empty
-        if (board[row][col] != '-') {
-            return false;
-        }
-
-        return true;
+    static void placeMove(int row, int col, char symbol) {
+        board[row][col] = symbol;
     }
 }
