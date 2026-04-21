@@ -1,31 +1,25 @@
+import java.util.Scanner;
+
 public class TicTacToe {
 
-    // 2D array to represent the board
-    static char[][] board = new char[3][3];
-
     public static void main(String[] args) {
-        initializeBoard();   // Step 1: Initialize
-        printBoard();        // Step 2: Display
+
+        int slot = getUserSlot();   // Read user input
+        System.out.println("Slot entered: " + slot);  // Verify output
     }
 
-    // Initialize all cells with '-'
-    static void initializeBoard() {
-        for (int i = 0; i < 3; i++) {          // rows
-            for (int j = 0; j < 3; j++) {      // columns
-                board[i][j] = '-';
-            }
-        }
-    }
+    /**
+     * Reads an integer slot value from the user.
+     * Input: Scanner object
+     * Output: Slot number (1–9)
+     * Note: No validation for now (as per UC3)
+     */
+    static int getUserSlot() {
+        Scanner scanner = new Scanner(System.in);
 
-    // Print the board in a readable format
-    static void printBoard() {
-        System.out.println("Tic-Tac-Toe Board:");
-        
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                System.out.print(board[i][j] + " ");
-            }
-            System.out.println(); // move to next row
-        }
+        System.out.print("Enter a slot number (1-9): ");
+        int slot = scanner.nextInt();
+
+        return slot;
     }
 }
